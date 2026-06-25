@@ -1,0 +1,16 @@
+**/build*/
+**/hash/
+**/*pycache*/
+
+/.cache/
+/.clangd
+
+/.direnv
+/.xmake
+
+target/
+bin/
+
+/src/chassis/CMakeLists.txt
+/src/gimbal/CMakeLists.txt
+/bin/*.elf

@@ -1,0 +1,67 @@
+[[can_devices]]
+name = "steering_motor1"
+type = "DJI_MOTOR_6020"
+interface = 1
+receive_id = "0x205"
+transmit_id = "0x1FE"
+ratio = 1.0
+init_position = 91.94253738
+
+[[can_devices]]
+name = "steering_motor2"
+type = "DJI_MOTOR_6020"
+interface = 1
+receive_id = "0x206"
+transmit_id = "0x1FE"
+ratio = 1.0
+init_position = 22.90112308
+
+[[can_devices]]
+name = "cap"
+type = "CAP"
+interface = 1
+receive_id = "0x052"
+transmit_id = "0x061"
+
+[[can_devices]]
+name = "chassis_motor1"
+type = "DJI_MOTOR_3508"
+interface = 2
+receive_id = "0x201"
+transmit_id = "0x200"
+ratio = 19.0
+init_position = 0.0
+
+[[can_devices]]
+name = "chassis_motor2"
+type = "DJI_MOTOR_3508"
+interface = 2
+receive_id = "0x202"
+transmit_id = "0x200"
+ratio = 19.0
+init_position = 0.0
+
+[[can_devices]]
+name = "chassis_motor3"
+type = "DJI_MOTOR_3508"
+interface = 2
+receive_id = "0x203"
+transmit_id = "0x200"
+ratio = 19.0
+init_position = 0.0
+
+[[can_devices]]
+name = "chassis_motor4"
+type = "DJI_MOTOR_3508"
+interface = 2
+receive_id = "0x204"
+transmit_id = "0x200"
+ratio = 19.0
+init_position = 0.0
+
+[[can_devices]]
+name = "slave"
+type = "BOARD"
+interface = 3
+receive_id = "0x099"
+transmit_id = "0x09A"

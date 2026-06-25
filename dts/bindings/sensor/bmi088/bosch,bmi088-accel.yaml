@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: Apache-2.0
+
+description: Bosch BMI088 6-axis IMU - Accelerometer
+
+compatible: "bosch,bmi088-accel"
+
+include: [spi-device.yaml, sensor-device.yaml]
+
+properties:
+  cs-gpios:
+    type: phandle-array
+    required: false
+    description: |
+      Chip select GPIO pin. This pin is used to select the device
+      on the SPI bus. If not specified, the cs-gpios from the parent
+      SPI controller will be used based on the reg property.
+
+  int-gpios:
+    type: phandle-array
+    required: false
+    description: |
+      Interrupt GPIO pin. This pin is used by the sensor to signal
+      that new data is ready to be read.
+
+  range:
+    type: int
+    required: false
+    default: 6
+    enum: [3, 6, 12, 24]
+    description: |
+      Acceleration measurement range in g (gravitational acceleration).
+      Maps to ACC_RANGE register: 3g(0), 6g(1), 12g(2), 24g(3).
+
+  odr:
+    type: int
+    required: false
+    default: 1600
+    enum: [13, 25, 50, 100, 200, 400, 800, 1600]
+    description: |
+      Output data rate in Hz.
+      13 Hz is an approximation for 12.5 Hz.
+      Maps to ACC_CONF register (val = idx + 5):
+      12.5(5), 25(6), 50(7), 100(8), 200(9), 400(10), 800(11), 1600(12).
+

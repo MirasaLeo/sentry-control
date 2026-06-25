@@ -1,0 +1,62 @@
+[[can_devices]]
+name = "yaw"
+type = "DJI_MOTOR_6020"
+interface = 1
+receive_id = "0x205"
+transmit_id = "0x1FE"
+ratio = 1.0
+init_position = 57.4849
+
+[[can_devices]]
+name = "pitch"
+type = "DM_MOTOR_4310"
+interface = 3
+receive_id = "0x301"
+transmit_id = "0x3FE"
+ratio = 10.0
+phi_f = 0.00437362
+init_position = 212.415189851
+
+[[can_devices]]
+name = "big_yaw"
+type = "DM_MOTOR_4310"
+interface = 3
+receive_id = "0x302"
+transmit_id = "0x3FE"
+ratio = 10.0
+phi_f = 0.00450139
+init_position = 29.2724
+
+[[can_devices]]
+name = "fri_left"
+type = "DJI_MOTOR_3508"
+interface = 1
+receive_id = "0x201"
+transmit_id = "0x200"
+ratio = 1.0
+init_position = 0.0
+
+[[can_devices]]
+name = "fri_right"
+type = "DJI_MOTOR_3508"
+interface = 1
+receive_id = "0x202"
+transmit_id = "0x200"
+ratio = 1.0
+init_position = 0.0
+
+[[can_devices]]
+name = "pluck"
+type = "DJI_MOTOR_2006"
+interface = 1
+receive_id = "0x203"
+transmit_id = "0x200"
+ratio = 36.0
+init_position = 0.0
+
+[[can_devices]]
+name = "host"
+type = "BOARD"
+interface = 2
+receive_id = "0x09A"
+transmit_id = "0x099"

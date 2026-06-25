@@ -1,0 +1,45 @@
+/ {
+    chosen {
+        zephyr,console = &rtt0;
+		zephyr,shell-uart = &usart10;
+    };
+};
+
+&usart1 {
+    status = "disabled";
+};
+
+&uart5 {
+    status = "disabled";
+};
+
+&uart7 {
+    status = "disabled";
+};
+
+&uart8 {
+    status = "disabled";
+};
+
+&uart9 {
+    status = "disabled";
+};
+
+&usart10 {
+	pinctrl-0 = <&usart10_tx_pe3 &usart10_rx_pe2>;
+	pinctrl-names = "default";
+	current-speed = <115200>;
+	//dmas = <&dma1 6 119 (STM32_DMA_PERIPH_TX | STM32_DMA_MEM_8BITS | STM32_DMA_MODE_NORMAL) 0x03>,
+	//  <&dma1 7 118 (STM32_DMA_PERIPH_RX | STM32_DMA_MEM_8BITS | STM32_DMA_MODE_NORMAL) 0x03>;
+	//  dma-names = "tx", "rx";
+	status = "okay";
+};
+
+&zephyr_udc0 {
+    status = "disabled";
+};
+
+&fdcan3 {
+	bitrate-data = <5000000>;
+	sample-point-data = <750>;
+};

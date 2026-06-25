@@ -1,0 +1,17 @@
+identifier: mc_02
+name: MC-02 Core Board
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - gnuarmemb
+ram: 564
+flash: 1024
+supported:
+  - uart
+  - gpio
+  - usb_device
+  - usbd
+  - rtc
+  - can
+vendor: st

@@ -1,0 +1,2 @@
+config BOARD_MC_02
+	select SOC_STM32H723XX

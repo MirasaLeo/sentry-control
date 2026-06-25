@@ -1,0 +1,163 @@
+config DMA_MALLOC
+    bool "dma region config"
+    default n
+    help
+        dma region config
+
+config DMA_POOL_SIZE
+    int "DMA pool size (bytes)"
+    default 4096
+    range 256 65536
+    help
+        DMA pool reserved size. If DMA_MALLOC is enabled, this is the static
+        .dma_data reservation size; otherwise this is the default dynamic
+        allocation size when DMAManager is lazily initialized.
+
+config BMI088_CALIBRATION_GYRO
+    bool "Enable BMI088 gyroscope calibration"
+    default y
+    help
+        Enable BMI088 gyroscope calibration
+
+config BMI088_CALIBRATION_GRAVITY
+    bool "Enable BMI088 gravity calibration"
+    default n
+    depends on BMI088_CALIBRATION_GYRO
+    help
+        Enable BMI088 gravity calibration
+
+config USER_FAST_INV_SQRT_FLAG
+    bool "Enable fast inverse square root function"
+    default n
+    help
+        Enable fast inverse square root function
+
+config APP_USBD_MANUFACTURER
+    string "USB device manufacturer string"
+    default "RM_HP"
+    depends on USB_DEVICE_STACK_NEXT
+    help
+        Manufacturer string used by the USB device next stack descriptors.
+
+config APP_USBD_PRODUCT
+    string "USB device product string"
+    default "STM32H723 CDC Device"
+    depends on USB_DEVICE_STACK_NEXT
+    help
+        Product string used by the USB device next stack descriptors.
+
+config APP_USBD_VID
+    hex "USB device Vendor ID"
+    default 0xA013
+    depends on USB_DEVICE_STACK_NEXT
+    help
+        Vendor ID used by the USB device next stack descriptors.
+
+config APP_USBD_PID
+    hex "USB device Product ID"
+    default 0x5740
+    depends on USB_DEVICE_STACK_NEXT
+    help
+        Product ID used by the USB device next stack descriptors.
+
+config APP_USBD_SELF_POWERED
+    bool "USB device is self powered"
+    default n
+    depends on USB_DEVICE_STACK_NEXT
+    help
+        Set the self-powered bit in the USB configuration descriptor.
+
+config APP_USBD_REMOTE_WAKEUP
+    bool "USB device supports remote wakeup"
+    default n
+    depends on USB_DEVICE_STACK_NEXT
+    help
+        Set the remote wakeup bit in the USB configuration descriptor.
+
+config APP_USBD_MAX_POWER
+    int "USB device bMaxPower value"
+    default 125
+    range 0 250
+    depends on USB_DEVICE_STACK_NEXT
+    help
+        bMaxPower value in 2 mA units for the USB configuration descriptor.
+
+config BSP_CAN_RX_WORKQ_STACK_SIZE
+    int "CAN RX dedicated workqueue stack size"
+    default 4096
+    range 1024 16384
+    help
+        Stack size in bytes for dedicated CAN RX parsing workqueue.
+
+config BSP_CAN_RX_RING_DEPTH
+    int "CAN RX ring buffer depth per CAN instance"
+    default 128
+    range 32 1024
+    help
+        Number of CAN frames buffered per CAN object before parsing work runs.
+
+config BSP_CAN_RX_DROP_STATS
+    bool "Enable CAN RX dropped-frame statistics"
+    default y
+    help
+        Count dropped RX frames when ring buffer is full. Disable to reduce
+        minimal hot-path overhead.
+
+config BSP_UART_RX_CB_WORKQ_STACK_SIZE
+    int "UART RX callback shared workqueue stack size"
+    default 2048
+    range 1024 8192
+    help
+        Stack size in bytes for shared UART RX callback workqueue.
+
+config BSP_UART_RX_CB_RING_DEPTH
+    int "UART RX callback ring depth"
+    default 256
+    range 32 1024
+    help
+        Byte depth of UART RX callback ring buffer per UART instance.
+        Must be power-of-two.
+
+config BSP_UART_RX_CB_DROP_STATS
+    bool "Enable UART RX callback dropped-byte statistics"
+    default y
+    help
+        Count dropped bytes when UART RX callback ring is full.
+
+config BSP_USB_CDC_RX_CB_WORKQ_STACK_SIZE
+    int "USB CDC RX callback shared workqueue stack size"
+    default 2048
+    range 1024 8192
+    help
+        Stack size in bytes for shared USB CDC RX callback workqueue.
+
+config BSP_USB_CDC_RX_CB_RING_DEPTH
+    int "USB CDC RX callback ring depth"
+    default 1024
+    range 64 4096
+    help
+        Byte depth of USB CDC RX callback ring buffer per CDC instance.
+        Must be power-of-two.
+
+config BSP_USB_CDC_RX_CB_DROP_STATS
+    bool "Enable USB CDC RX callback dropped-byte statistics"
+    default y
+    help
+        Count dropped bytes when USB CDC RX callback ring is full.
+
+config SHELL_PARAM_DEBUG_MODE
+    bool "Enable shell parameter debug mode"
+    default n
+    depends on SHELL
+    help
+        Enable debug mode for shell parameters.
+
+config THREAD_PERIOD_WARN
+    bool "Enable thread period warning"
+    default n
+    help
+        Enable warning when thread period is not met.
+
+rsource "drivers/Kconfig"
+
+source "Kconfig.zephyr"

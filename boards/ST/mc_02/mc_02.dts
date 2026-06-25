@@ -1,0 +1,318 @@
+/dts-v1/;
+#include <st/h7/stm32h723Xg.dtsi>
+#include <st/h7/stm32h723vgtx-pinctrl.dtsi>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/dma/stm32_dma.h>
+#include <zephyr/dt-bindings/spi/spi.h>
+
+/ {
+	model = "STMicroelectronics MC-02 Core Board";
+	compatible = "st,stm32h723xg", "st,stm32h7";
+
+	chosen {
+		zephyr,dtcm = &dtcm;
+		zephyr,sram = &sram0;
+		zephyr,flash = &flash0;
+		zephyr,dma-memory = &dma_buffer;
+	};
+
+	leds: leds {
+		compatible = "gpio-leds";
+
+		led0: led_0 {
+			gpios = <&gpioc 15 GPIO_ACTIVE_LOW>;
+			label = "User LD";
+		};
+	};
+
+	my_pwm_outputs {
+		compatible = "pwm-leds"; 
+        
+		pwm_heat: pwm_heat {
+			// 参数含义：指向控制器、通道号、默认周期(ns)、极性标志
+			pwms = <&imu_heat 4 2000000 PWM_POLARITY_NORMAL>;
+		};
+
+		buzzer: buzzer {
+			pwms = <&pwm_buzzer 2 1000000 PWM_POLARITY_NORMAL>;
+		};
+	};
+
+	rtt0: rtt {
+		compatible = "segger,rtt-uart";
+		status = "okay";
+	};
+
+	aliases {
+		led0 = &led0;
+		dma-data = &sram4;
+
+		user-can1 = &fdcan1;
+		user-can2 = &fdcan2;
+		user-can3 = &fdcan3;
+
+		imu-spi = &spi2;
+
+		imu-heat = &pwm_heat;
+		buzzer = &buzzer;
+
+		watchdog = &iwdg1;
+	};
+
+	reserved-memory {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+
+		/* SRAM4: 64KB at 0x38000000 - Used for DMA buffers */
+		dma_buffer: memory@38000000 {
+			compatible = "zephyr,memory-region", "mmio-sram";
+			reg = <0x38000000 0x4000>;
+			zephyr,memory-region = "DMA_BUFFER";
+			zephyr,memory-attr = <DT_MEM_ARM_MPU_RAM_NOCACHE>;
+			status = "okay";
+		};
+	};
+};
+
+&clk_lsi {
+	status = "okay";
+};
+
+&clk_hsi48 {
+	status = "okay";
+};
+
+&clk_hsi {
+	hsi-div = <1>;  /* HSI = 64 MHz */
+	status = "okay";
+};
+
+&clk_hse {
+	clock-frequency = <DT_FREQ_M(24)>;
+	status = "okay";
+};
+
+&pll {
+	div-m = <3>;
+	mul-n = <68>;
+	div-p = <1>;
+	div-q = <5>;
+	div-r = <2>;
+	clocks = <&clk_hse>;
+	status = "okay";
+	fracn = <6144>;   
+};
+
+&pll2 {
+	div-m = <24>;
+	mul-n = <200>;
+	div-p = <2>;
+	div-q = <2>;
+	div-r = <2>;
+	clocks = <&clk_hse>;
+	status = "okay";
+};
+
+&pll3 {
+	div-m = <2>;
+	mul-n = <16>;
+	div-p = <1>;
+	div-q = <2>;
+	div-r = <2>;
+	clocks = <&clk_hse>;
+	status = "okay";
+};
+
+&rcc {
+	clocks = <&pll>;
+	clock-frequency = <DT_FREQ_M(550)>;
+	d1cpre = <1>;
+	hpre = <2>;    /* HCLK: 275   MHz */
+	d1ppre = <2>;  /* APB1: 137.5 MHz */
+	d2ppre1 = <2>; /* APB2: 137.5 MHz */
+	d2ppre2 = <2>; /* APB3: 137.5 MHz */
+	d3ppre = <2>;  /* APB4: 137.5 MHz */
+};
+
+&rtc {
+	clocks = <&rcc STM32_CLOCK(APB4, 16)>, <&rcc STM32_SRC_LSI RTC_SEL(2)>;
+	status = "okay";
+};
+
+&pwr {
+	power-supply = "ldo";
+	status = "okay";
+};
+
+&dma1 {
+	status = "okay";
+};
+
+&dmamux1 {
+	status = "okay";
+};
+
+&usart1 {
+	pinctrl-0 = <&usart1_tx_pa9 &usart1_rx_pa10>;
+	pinctrl-names = "default";
+	current-speed = <115200>;
+	dmas = <&dma1 1 42 (STM32_DMA_PERIPH_TX | STM32_DMA_MEM_8BITS | STM32_DMA_MODE_NORMAL) 0x03>, 
+		   <&dma1 2 41 (STM32_DMA_PERIPH_RX | STM32_DMA_MEM_8BITS | STM32_DMA_MODE_NORMAL) 0x03>;
+	dma-names = "tx", "rx";
+	status = "okay";
+};
+
+&uart5 {
+	pinctrl-0 = <&uart5_rx_pd2>;
+	pinctrl-names = "default";
+	current-speed = <100000>;
+	dmas = <&dma1 3 65 (STM32_DMA_PERIPH_RX | STM32_DMA_MEM_8BITS | STM32_DMA_MODE_NORMAL) 0x03>;
+	dma-names = "rx";
+	
+	data-bits = <8>; 
+	stop-bits = "2";
+	parity = "even";
+	status = "okay";
+};
+
+&uart7 {
+	pinctrl-0 = <&uart7_tx_pe8 &uart7_rx_pe7>;
+	pinctrl-names = "default";
+	current-speed = <115200>;
+	dmas = <&dma1 4 80 (STM32_DMA_PERIPH_TX | STM32_DMA_MEM_8BITS | STM32_DMA_MODE_NORMAL) 0x03>,
+		   <&dma1 5 79 (STM32_DMA_PERIPH_RX | STM32_DMA_MEM_8BITS | STM32_DMA_MODE_NORMAL) 0x03>;
+	dma-names = "tx", "rx";
+	status = "okay";
+};
+
+&uart8 {
+	pinctrl-0 = <&uart8_tx_pe1 &uart8_rx_pe0>;
+	pinctrl-names = "default";
+	current-speed = <115200>;
+	status = "okay";
+};
+
+&uart9 {
+	pinctrl-0 = <&uart9_tx_pd15 &uart9_rx_pd14>;
+	pinctrl-names = "default";
+	// current-speed = <921600>;
+	// dmas = <&dma1 6 117 (STM32_DMA_PERIPH_TX | STM32_DMA_MEM_8BITS | STM32_DMA_MODE_NORMAL) 0x03>, 
+	// 	<&dma1 7 116 (STM32_DMA_PERIPH_RX | STM32_DMA_MEM_8BITS | STM32_DMA_MODE_NORMAL) 0x03>;
+	dma-names = "tx", "rx";
+	status = "okay";
+};
+
+&usart10 {
+	pinctrl-0 = <&usart10_tx_pe3 &usart10_rx_pe2>;
+	pinctrl-names = "default";
+	// current-speed = <115200>;
+	
+	status = "okay";
+};
+
+zephyr_udc0: &usbotg_hs {
+	pinctrl-0 = <&usb_otg_hs_dm_pa11 &usb_otg_hs_dp_pa12>;
+	pinctrl-names = "default";
+	clocks = <&rcc STM32_CLOCK(AHB1, 25)>, <&rcc STM32_SRC_HSI48 USB_SEL(3)>;
+	phys = <&otghs_fs_phy>;
+	maximum-speed = "full-speed";
+	status = "okay";
+};
+
+&zephyr_udc0 {
+	cdc0: cdc0 {
+		compatible = "zephyr,cdc-acm-uart";
+		label = "CDC_ACM_0";
+	};
+
+	cdc1: cdc1 {
+		compatible = "zephyr,cdc-acm-uart";
+		label = "CDC_ACM_1";
+	};
+};
+
+&fdcan1 {
+	pinctrl-0 = <&fdcan1_rx_pd0 &fdcan1_tx_pd1>;
+	pinctrl-names = "default";
+	clocks = <&rcc STM32_CLOCK(APB1_2, 8)>, <&rcc STM32_SRC_PLL2_Q FDCAN_SEL(2)>;
+	bitrate = <1000000>;
+	sample-point = <750>;
+	status = "okay";
+};
+
+&fdcan2 {
+	pinctrl-0 = <&fdcan2_rx_pb5 &fdcan2_tx_pb6>;
+	pinctrl-names = "default";
+	clocks = <&rcc STM32_CLOCK(APB1_2, 8)>, <&rcc STM32_SRC_PLL2_Q FDCAN_SEL(2)>;
+	bitrate = <1000000>;
+	sample-point = <750>;
+	status = "okay";
+};
+
+&fdcan3 {
+	pinctrl-0 = <&fdcan3_rx_pd12 &fdcan3_tx_pd13>;
+	pinctrl-names = "default";
+	clocks = <&rcc STM32_CLOCK(APB1_2, 8)>, <&rcc STM32_SRC_PLL2_Q FDCAN_SEL(2)>;
+	bitrate = <1000000>;
+	sample-point = <750>;
+	status = "okay";
+};
+
+&spi2 {
+	pinctrl-0 = <&spi2_sck_pb13 &spi2_miso_pc2_c &spi2_mosi_pc1>;
+	pinctrl-names = "default";
+	cs-gpios = <&gpioc 0 GPIO_ACTIVE_LOW>, <&gpioc 3 GPIO_ACTIVE_LOW>;
+	
+	clocks = <&rcc STM32_CLOCK(APB1, 14)>, <&rcc STM32_SRC_PLL2_P SPI123_SEL(2)>;
+	
+	status = "okay";
+
+	bmi088_accel: bmi088-accel@0 {
+		compatible = "bosch,bmi088-accel";
+		reg = <0>;
+		int-gpios = <&gpioe 10 GPIO_ACTIVE_LOW>;
+		spi-max-frequency = <10000000>; 
+		range = <6>;
+		odr = <1600>;
+		status = "okay";
+	};
+
+	bmi088_gyro: bmi088-gyro@1 {
+		compatible = "bosch,bmi088-gyro";
+		reg = <1>;
+		int-gpios = <&gpioe 12 GPIO_ACTIVE_LOW>;
+		spi-max-frequency = <10000000>; 
+		range = <2000>;
+		odr = <2000>;
+		bandwidth = <230>;
+		status = "okay";
+	};
+};
+
+&iwdg1 {
+	status = "okay";
+};
+
+&timers3 {
+	st,prescaler = <100>;
+	status = "okay";
+
+	imu_heat: pwm {
+		status = "okay";
+		pinctrl-0 = <&tim3_ch4_pb1>;
+		pinctrl-names = "default";
+	};
+};
+
+&timers12 {
+	st,prescaler = <100>;
+	status = "okay";
+
+	pwm_buzzer: pwm {
+		status = "okay";
+		pinctrl-0 = <&tim12_ch2_pb15>;
+		pinctrl-names = "default";
+	};
+};

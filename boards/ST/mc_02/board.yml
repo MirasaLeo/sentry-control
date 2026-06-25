@@ -1,0 +1,6 @@
+board:
+  name: mc_02
+  full_name: MC_02 Core Board
+  vendor: st
+  socs:
+    - name: stm32h723xx

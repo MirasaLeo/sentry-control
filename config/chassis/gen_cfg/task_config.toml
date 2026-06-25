@@ -1,0 +1,56 @@
+[[tasks]]
+name = "imu_task"
+priority = 4
+stack_size = 4096
+entry_function = "imu_thread_entry"
+daemon_timeout_ms = 100
+parameters = ["NULL", "NULL", "NULL"]
+options = "K_ESSENTIAL | K_FP_REGS"
+delay_start = "K_FOREVER"
+trigger_sem = "imu_update_sem_"
+custom_init = true
+
+[[tasks]]
+name = "hardware_task"
+priority = 5
+stack_size = 4096
+entry_function = "hardware_thread_entry"
+daemon_timeout_ms = 100
+parameters = ["NULL", "NULL", "NULL"]
+options = "K_ESSENTIAL | K_FP_REGS"
+delay_start = "K_FOREVER"
+period_us = 1000
+
+[[tasks]]
+name = "chassis_task"
+priority = 6
+stack_size = 8192
+entry_function = "chassis_thread_entry"
+daemon_timeout_ms = 100
+parameters = ["NULL", "NULL", "NULL"]
+options = "K_ESSENTIAL | K_FP_REGS"
+delay_start = "K_FOREVER"
+period_us = 1000
+
+[[tasks]]
+name = "board_task"
+priority = 6
+stack_size = 4096
+entry_function = "board_thread_entry"
+daemon_timeout_ms = 100
+parameters = ["NULL", "NULL", "NULL"]
+options = "K_ESSENTIAL | K_FP_REGS"
+delay_start = "K_FOREVER"
+period_us = 1000
+
+
+[[tasks]]
+name = "log_task"
+priority = 8
+stack_size = 1024
+entry_function = "log_thread_entry"
+daemon_timeout_ms = 2000
+parameters = ["NULL", "NULL", "NULL"]
+options = "K_ESSENTIAL"
+delay_start = "K_FOREVER"
+period_us = 1000000

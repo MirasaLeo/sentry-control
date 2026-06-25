@@ -1,0 +1,122 @@
+[default.dual_pid]
+P_kp = 0.0
+P_ki = 0.0
+P_kd = 0.0
+P_error_threshold = 0.0
+P_integral_limit = 0.0
+P_max_output = 0.0
+V_kp = 0.0
+V_ki = 0.0
+V_kd = 0.0
+V_error_threshold = 0.0
+V_integral_limit = 0.0
+V_max_output = 0.0
+P_ff = 0.0
+
+[default.leso]
+b0 = 1.0
+omega = 1.0
+
+[default.ladrc]
+b0 = 1.0
+w0 = 100.0
+wc = 20.0
+r = 0.0
+output_limit = 0.0
+
+[[dual_pid.yaw]]
+P_kp = 16.0
+P_max_output = 16384.0
+V_kp = 1.08544921875
+V_max_output = 2.223
+
+[[dual_pid.big_yaw]]
+P_kp = 10.0
+P_max_output = 16384.0
+V_kp = -2.5
+V_max_output = 9.68625
+
+[[dual_pid.pitch]]
+P_kp = 20.0
+P_max_output = 16384.0
+V_kp = 0.8
+V_ki = 0.008
+V_max_output = 9.68625
+V_integral_limit = 20.0
+
+[[leso.yaw]]
+b0 =49.65
+omega = 100.0
+
+[[leso.big_yaw]]
+b0 = 40.0
+omega = 60.0
+
+[[leso.pitch]]
+b0 = 70.0
+omega = 50.0
+
+[[patrol.yaw]]
+amplitude = 45.0
+period = 2.0
+offset = 0.0
+
+[[patrol.big_yaw]]
+add_angle = 0.0055
+
+[[patrol.pitch]]
+amplitude = 15.0
+period = 1.0
+offset = 10.0
+
+[[patrol.upper_pitch]]
+amplitude = 7.5
+period = 1.0
+offset = -22.5
+
+[[imu]]
+horizontal_shift = 90.0
+fix_by_encoder_flag = true
+fix_by_encoder_time = 1.0
+constant_temperature = 50.0
+variable = "n"
+
+[param]
+yaw_feedforward = 0.0
+big_yaw_feedforward = 0.0
+
+gravity_w1 = 0.2825
+gravity_w2= -0.0982
+gravity_w3= -0.2219
+
+pitch_J = 0.0084
+# pitch_J = 0.018864
+
+yaw_J_w1 = 0.6460679
+yaw_J_w2 = -1.1799474
+yaw_J_w3 =  0.5565527
+yaw_J_min = 0.018
+
+yaw_avg_J = 0.012
+# yaw_avg_J = 0.0201404
+
+big_yaw_J_w1 = -0.0643486
+big_yaw_J_w2 = 0.0366733
+big_yaw_J_w3 =  0.1073112
+big_yaw_J_min = 0.078
+
+big_yaw_avg_J = 0.03
+# big_yaw_avg_J = 0.08382114
+
+chassis_lbg_bandwidth = 23.0
+gimbal_lbg_bandwidth = 30.0
+
+forward_compensation_yaw = 0.0
+forward_compensation_big_yaw = 0.0
+yaw_ramp_rate = 0.025
+big_yaw_chassis_compensation = 0.22
+pitch_limit_lpf_alpha = 0.2
+
+
+yaw_max_vel = 13.0
+pitch_max_vel = 4.2

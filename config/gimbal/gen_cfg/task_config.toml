@@ -1,0 +1,115 @@
+[[tasks]]
+name = "imu_task"
+priority = 4
+stack_size = 4096
+entry_function = "imu_thread_entry"
+daemon_timeout_ms = 100
+parameters = ["NULL", "NULL", "NULL"]
+options = "K_ESSENTIAL | K_FP_REGS"
+delay_start = "K_FOREVER"
+# trigger_sem = "imu_update_sem_"
+period_us = 500
+custom_init = true
+
+[[tasks]]
+name = "hardware_task"
+priority = 5
+stack_size = 4096
+entry_function = "hardware_thread_entry"
+daemon_timeout_ms = 100
+parameters = ["NULL", "NULL", "NULL"]
+options = "K_ESSENTIAL | K_FP_REGS"
+delay_start = "K_FOREVER"
+period_us = 1000
+
+[[tasks]]
+name = "referee_task"
+priority = 6
+stack_size = 4096
+entry_function = "referee_thread_entry"
+daemon_timeout_ms = 100
+parameters = ["NULL", "NULL", "NULL"]
+options = "K_ESSENTIAL"
+delay_start = "K_FOREVER"
+period_us = 5000
+
+[[tasks]]
+name = "gimbal_task"
+priority = 6
+stack_size = 16384
+entry_function = "gimbal_thread_entry"
+daemon_timeout_ms = 100
+parameters = ["NULL", "NULL", "NULL"]
+options = "K_ESSENTIAL | K_FP_REGS"
+delay_start = "K_FOREVER"
+period_us = 1000
+
+[[tasks]]
+name = "host_task"
+priority = 6
+stack_size = 4096
+entry_function = "host_thread_entry"
+daemon_timeout_ms = 100
+parameters = ["NULL", "NULL", "NULL"]
+options = "K_ESSENTIAL | K_FP_REGS"
+delay_start = "K_FOREVER"
+period_us = 1000
+
+[[tasks]]
+name = "remote_task"
+priority = 6
+stack_size = 2048
+entry_function = "remote_thread_entry"
+daemon_timeout_ms = 100
+parameters = ["NULL", "NULL", "NULL"]
+options = "K_ESSENTIAL | K_FP_REGS"
+delay_start = "K_FOREVER"
+period_us = 2000
+
+[[tasks]]
+name = "shoot_task"
+priority = 6
+stack_size = 2048
+entry_function = "shoot_thread_entry"
+daemon_timeout_ms = 100
+parameters = ["NULL", "NULL", "NULL"]
+options = "K_ESSENTIAL | K_FP_REGS"
+delay_start = "K_FOREVER"
+period_us = 1000
+
+[[tasks]]
+name = "log_task"
+priority = 8
+stack_size = 1024
+entry_function = "log_thread_entry"
+daemon_timeout_ms = 2000
+parameters = ["NULL", "NULL", "NULL"]
+options = "K_ESSENTIAL"
+delay_start = "K_FOREVER"
+period_us = 1000000
+
+# Generated entry mode:
+# 1. Keep `entry_function` as the generated wrapper symbol.
+# 2. Provide `period_us`.
+# 3. In the task `.cc`, implement:
+#    `template <> struct generated::task::TaskHooks<generated::task::<task_name>_tag> { ... };`
+# 4. `loop(const LoopContext&)` is required.
+# 5. `init(void*, void*, void*)` is optional by default.
+#    If you want a custom init hook, set `custom_init = true`.
+# 6. If `daemon_timeout_ms` is omitted, no daemon service is created.
+#    In that case `context.daemon_service == nullptr`.
+# 7. If `daemon_timeout_ms` is provided, user code should call
+#    `context.daemon_service->feed()` manually at the appropriate point.
+#
+# [[tasks]]
+# name = "example_period_task"
+# priority = 6
+# stack_size = 2048
+# entry_function = "example_period_task_entry"
+# daemon_timeout_ms = 100
+# parameters = ["NULL", "NULL", "NULL"]
+# options = "K_ESSENTIAL | K_FP_REGS"
+# delay_start = "K_FOREVER"
+# period_us = 1000
+# custom_init = true
+#

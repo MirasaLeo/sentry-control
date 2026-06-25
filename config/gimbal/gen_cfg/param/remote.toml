@@ -1,0 +1,6 @@
+[[param]]
+kind = "dt7"
+# kind = "et08a"
+turn_over_angle = 45.0
+turn_over_free_angle = 20.0
+variable = "n"

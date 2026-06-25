@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: Apache-2.0
+
+description: Bosch BMI088 6-axis IMU - Gyroscope
+
+compatible: "bosch,bmi088-gyro"
+
+include: [spi-device.yaml, sensor-device.yaml]
+
+properties:
+  cs-gpios:
+    type: phandle-array
+    required: false
+    description: |
+      Chip select GPIO pin. This pin is used to select the device
+      on the SPI bus. If not specified, the cs-gpios from the parent
+      SPI controller will be used based on the reg property.
+
+  int-gpios:
+    type: phandle-array
+    required: false
+    description: |
+      Interrupt GPIO pin. This pin is used by the sensor to signal
+      that new data is ready to be read.
+
+  range:
+    type: int
+    required: false
+    default: 2000
+    enum: [125, 250, 500, 1000, 2000]
+    description: |
+      Gyroscope measurement range in degrees per second (dps).
+      Maps to GYRO_RANGE register: 2000(0), 1000(1), 500(2), 250(3), 125(4).
+
+  odr:
+    type: int
+    required: false
+    default: 2000
+    enum: [100, 200, 400, 1000, 2000]
+    description: |
+      Output data rate in Hz.
+      Used to select bandwidth configuration.
+
+  bandwidth:
+    type: int
+    required: false
+    default: 230
+    enum: [12, 23, 32, 47, 64, 116, 230, 532]
+    description: |
+      Digital filter bandwidth in Hz.
+      Used in combination with ODR to set GYRO_BANDWIDTH register.
+
+

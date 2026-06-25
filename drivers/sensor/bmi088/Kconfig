@@ -1,0 +1,35 @@
+menuconfig BMI088
+    bool "Bosch BMI088 IMU"
+    default y
+    depends on DT_HAS_BOSCH_BMI088_ACCEL_ENABLED || DT_HAS_BOSCH_BMI088_GYRO_ENABLED
+    select SPI
+    help
+      Enable driver for Bosch BMI088 IMU (Accel + Gyro)
+
+if BMI088
+
+config BMI088_TRIGGER
+    bool "BMI088 Trigger support"
+    help
+      Enable trigger support for BMI088
+
+config BMI088_TRIGGER_GLOBAL_THREAD
+    bool "Use global thread for trigger"
+    depends on BMI088_TRIGGER
+    default y
+
+config BMI088_TRIGGER_OWN_THREAD
+    bool "Use own thread for trigger"
+    depends on BMI088_TRIGGER
+
+config BMI088_THREAD_PRIORITY
+    int "Own thread priority"
+    depends on BMI088_TRIGGER_OWN_THREAD
+    default 10
+
+config BMI088_THREAD_STACK_SIZE
+    int "Own thread stack size"
+    depends on BMI088_TRIGGER_OWN_THREAD
+    default 1024
+
+endif # BMI088
