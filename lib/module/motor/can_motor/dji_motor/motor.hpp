@@ -7,7 +7,7 @@
 #include <numbers>
 
 namespace module::can_motor::dji {
-constexpr float ENCODER_MAX_VALUE = 8191.0f;
+constexpr float ENCODER_MAX_VALUE = 8192.0f;
 constexpr float HALF_ENCODER_MAX_VALUE = ENCODER_MAX_VALUE * 0.5f;
 
 constexpr int16_t M2006_ID_BASE = 0x201;

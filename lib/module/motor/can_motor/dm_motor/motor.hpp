@@ -7,7 +7,7 @@
 #include <numbers>
 
 namespace module::can_motor::dm {
-constexpr float ENCODER_MAX_VALUE = 8191.0f;
+constexpr float ENCODER_MAX_VALUE = 8192.0f;
 constexpr float HALF_ENCODER_MAX_VALUE = ENCODER_MAX_VALUE / 2.0f;
 constexpr float CMD_MAX = 16384.0f;
 constexpr float MAX_CURRENT = 10.25; // A
