@@ -97,7 +97,7 @@ void Motor::update_info()
 
     float motor_cur_ = (float)ecd_cur; // mA
 
-    motor_torque_ = motor_cur_ * motor_torque_constant_ * effort_ratio_ * 0.001f; // Nm
+    motor_torque_ = motor_cur_ * motor_torque_constant_  * 0.001f; // Nm
     temperature_ = ecd_tmp;
 }
 
@@ -105,7 +105,7 @@ void Motor::write_can_cmd(float cmd)
 {
     int cmd_int = 0;
     if (!over_temperature_) {
-        float cmd_cur = cmd / motor_torque_constant_ / effort_ratio_; // A
+        float cmd_cur = cmd / motor_torque_constant_ ; // A
 
         cmd_cur = std::clamp(cmd_cur, -MAX_CURRENT, MAX_CURRENT);
         cmd_int = static_cast<int>(cmd_cur / MAX_CURRENT * CMD_MAX);
